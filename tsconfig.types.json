@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/foo/tsconfig.types.json" },
+    { "path": "./packages/baz/tsconfig.types.json" },
+    { "path": "./packages/bar/tsconfig.types.json" },
+    { "path": "./packages/qux/tsconfig.types.json" }
+  ]
+}

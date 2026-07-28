@@ -1,0 +1,27 @@
+{
+  "name": "typecheck-isolated-declarations",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A TS7 project-references and isolatedDeclarations learning repo.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc --build --pretty false",
+    "typecheck": "tsc --build --pretty false",
+    "typecheck:ts7": "npm run generate:parallel-types && npm run typecheck:no-emit && npm run clean",
+    "types": "tsc --build tsconfig.types.json --pretty false",
+    "generate:parallel-types": "tsc --build tsconfig.types.json --force --builders 4 --pretty false",
+    "typecheck:no-emit": "node ./scripts/typecheck-no-emit.mjs",
+    "clean": "node ./scripts/clean.mjs",
+    "generate:benchmark": "node ./scripts/generate-benchmark.mjs",
+    "benchmark:types": "node ./scripts/benchmark-types.mjs",
+    "demo:isolated-declarations-error": "tsc --project examples/tsconfig.json --pretty false",
+    "demo:typecheck-error": "npm run generate:parallel-types --silent && tsc --noEmit --project examples/typecheck-error/tsconfig.json --pretty false",
+    "demo:typecheck-ts7-error": "node ./scripts/demo-typecheck-ts7-error.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

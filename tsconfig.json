@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/foo" },
+    { "path": "./packages/baz" },
+    { "path": "./packages/bar" },
+    { "path": "./packages/qux" }
+  ]
+}
